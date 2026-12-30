@@ -24,9 +24,7 @@
    npm start
    ```
 
-브라우저에서 <http://localhost:5177> 을 엽니다. 터미널에 "Claude 연결됨"이 나오면 채팅이 Claude와 이어진 것입니다. 2번을 건너뛰어도 게임은 되고, 채팅만 자동 답변으로 나옵니다.
-
-**키는 GitHub에 올리지 마세요.** `.env`는 `.gitignore`에 들어 있어 git으로는 올라가지 않지만, GitHub 웹사이트에 파일을 끌어다 놓으면 올라갑니다. `node_modules` 폴더도 올릴 필요가 없습니다.
+브라우저에서 <http://localhost:5177> 을 엽니다. 정적 파일뿐이라 `index.html`을 바로 열거나 GitHub Pages에 올려도 됩니다.
 
 ## 할 수 있는 것
 
