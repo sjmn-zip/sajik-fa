@@ -1,0 +1,16 @@
+{
+  "name": "sajik-fa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "롯데 자이언츠 연봉·FA 협상 게임",
+  "scripts": {
+    "start": "node serve.js",
+    "test": "node test.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0"
+  }
+}
