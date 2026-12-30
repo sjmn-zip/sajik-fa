@@ -1,0 +1,1 @@
+require('http').createServer((q,r)=>{const f=q.url.split('?')[0].slice(1)||'index.html';if(!/^[a-z]+\.(html|js)$/.test(f)||!require('fs').existsSync(__dirname+'/'+f)){r.writeHead(404);return r.end()}r.setHeader('content-type',f.endsWith('js')?'text/javascript; charset=utf-8':'text/html; charset=utf-8');r.end(require('fs').readFileSync(__dirname+'/'+f))}).listen(5177,'127.0.0.1')
