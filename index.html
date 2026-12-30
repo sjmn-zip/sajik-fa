@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>사직 FA 감정소</title>
+<meta name="claude:search" content="롯데 자이언츠 단장이 되어 선수와 협상하는 야구 게임. 연봉협상, FA 협상, 비FA 다년계약 협상 페이지가 따로 있고 채팅으로 말을 걸거나 금액을 정하면 계약 확률이 퍼센트로 바뀐다. 역대 FA와 비FA 다년계약에서 비슷한 선수를 찾아 비교하는 몸값 예측, 사직구장 적합도, 예측 봉인, 체험용 쿠폰이 있고, 내 구단 페이지에서 롯데 선수단 연봉과 샐러리캡을 관리한다. 하늘색 바탕에 주황 봉지를 쓴 갈매기가 나오는 스토브리그 시뮬레이터.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#8fd3ef,#12304a);--sea:light-dark(#1f7fae,#0b2135);--bg:light-dark(#fff,#0d1a27);--ink:light-dark(#0c2740,#eaf4fa);--sub:light-dark(#4a6072,#a5bccb);--line:light-dark(#c9d8e1,#2b4458);--soft:light-dark(#e6f4fb,#152a3c);--or:#f2661f;--bar:light-dark(#1f7fae,#58b4dc);--ort:light-dark(#b9420a,#ff9a63);--paper:light-dark(#fff,#182c3e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,.big{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:26px}h2{font-size:clamp(30px,5vw,44px)}h3{font-size:22px}p{margin:0}
+a{color:var(--ort)}small,.sub{font-size:14px;color:var(--sub)}
+header,main>section{padding-inline:max(16px,calc((100vw - 1160px)/2))}
+header{justify-content:space-between;background:var(--sky);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding-block:12px}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 16px;border:0;border-radius:8px;background:var(--soft);cursor:pointer;font-weight:700}
+button:disabled{opacity:.5;cursor:default}
+.go{background:var(--or);color:#1d0b00;font-size:18px;padding:10px 24px}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+#pts{font-size:24px}
+main>section{padding-block:clamp(24px,4vw,48px);display:grid;gap:24px}
+#game{overflow:clip;background:linear-gradient(var(--sky) 62%,var(--sea) 62%);padding-block:12px 40px;min-height:calc(100vh - 68px);align-content:start}
+.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:end}
+.stage svg{width:100%;height:auto;display:block;overflow:visible}
+.paper{background:var(--paper);border-radius:6px;padding:clamp(18px,3vw,32px);display:grid;gap:18px;box-shadow:10px 10px 0 #0c274033}
+.row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}dt{font-size:14px;color:var(--sub)}dd{margin:0;font-weight:700}
+.money{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+input[type=number]{width:130px;font:400 36px "Black Han Sans",sans-serif;padding:4px 8px;border:2px solid var(--line);border-radius:8px;background:var(--bg)}
+input[type=search]{min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);width:min(100%,320px)}
+input[type=range]{width:100%;height:44px;accent-color:var(--or);margin:0}input[type=checkbox]{width:22px;height:22px;accent-color:var(--or);flex:none;margin:0}
+label{display:flex;gap:10px;align-items:center}
+.bars{display:grid;gap:8px}.bar{display:grid;grid-template-columns:92px minmax(0,1fr) 72px;gap:10px;align-items:center}
+.bar i{display:block;height:20px;border-radius:3px;background:var(--bar)}.bar.hot i{background:var(--or)}.bar b{text-align:right}
+.split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:32px;align-items:start}
+.pick{display:grid;gap:4px}.pick button{display:flex;justify-content:space-between;gap:8px;background:none;text-align:left;border-radius:6px}.pick button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.pick button[aria-pressed=true] small{color:inherit}
+.panel{background:var(--soft);padding:clamp(18px,3vw,32px);border-radius:6px;display:grid;gap:18px;align-content:start}
+.huge{font-size:clamp(48px,9vw,84px)}
+.range{position:relative;height:16px;background:var(--line);border-radius:8px;margin-top:8px}.range i{position:absolute;inset-block:0;background:var(--bar);border-radius:8px}.range b{position:absolute;top:-5px;width:6px;height:26px;background:var(--or);border-radius:2px}
+.news{display:grid;gap:0;margin:0;padding:0;list-style:none}.news li{display:grid;grid-template-columns:22px minmax(0,1fr) 44px;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}.news b{text-align:right;font-size:20px}
+.goods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.goods>div{display:grid;gap:10px;align-content:start}.goods svg{width:100%;height:150px;border-radius:6px;display:block}
+.tick{display:grid;grid-template-columns:minmax(0,1fr) auto;background:var(--or);color:#1d0b00;border-radius:6px;padding:14px 18px;gap:12px;align-items:center}.tick small{color:inherit}
+#mine{display:grid;gap:10px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.scroll{overflow:auto;max-height:560px}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);white-space:nowrap}thead th{position:sticky;top:0;background:var(--bg)}td.n,th.n{text-align:right}
+@media(max-width:900px){.goods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;scrollbar-color:#7fb4d0 transparent}.chips button{flex:none;background:var(--paper);padding:8px 14px;text-align:left;line-height:1.3}.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.chips button[aria-pressed=true] small{color:inherit}.chips span{flex:none;align-self:center;font-weight:700;padding-inline:8px}
+.chat{scrollbar-width:thin;scrollbar-color:#7fb4d0 transparent;display:grid;gap:8px;max-height:320px;overflow-y:auto}.chat .sys{background:none;justify-self:center;font-size:14px;color:var(--sub);padding:2px 8px;text-align:center}#talk{display:flex;gap:8px}#talk input{flex:1;min-height:48px;padding:8px 14px;border:2px solid var(--line);border-radius:8px;background:var(--bg)}#talk button{flex:none}.tips button{font-size:14px;font-weight:500;padding:6px 12px}.tips:empty{display:none}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.chat p{padding:10px 14px;border-radius:14px 14px 14px 2px;background:var(--soft);justify-self:start;max-width:88%}.chat .me{background:var(--or);color:#1d0b00;justify-self:end;border-radius:14px 14px 2px 14px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px}.opts label{display:grid;gap:0}
+.prob{display:grid;gap:8px}.meter{height:22px;border-radius:11px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;background:var(--or);transition:width .15s}
+.seg{display:flex;gap:4px;flex-wrap:wrap}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.panel .seg button{background:var(--bg)}.panel .seg button[aria-pressed=true]{background:var(--ink)}
+#banner{display:flex;justify-content:space-between;align-items:center;gap:20px;width:100%;text-align:left;background:var(--or);color:#1d0b00;padding:clamp(18px,3vw,30px);border-radius:6px}#banner small{color:inherit}
+dialog{width:min(960px,calc(100vw - 24px));max-height:90vh;border:0;border-radius:8px;padding:clamp(18px,3vw,32px);background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0c2740b0}dialog .in{display:grid;gap:24px}
+.own{display:flex;gap:12px;flex-wrap:wrap}.own label{display:grid;gap:2px}.own input{font:400 20px "Black Han Sans",sans-serif;width:120px;min-height:44px}
+summary{cursor:pointer;font:400 22px "Black Han Sans","Noto Sans KR",sans-serif;min-height:44px}details>*+*{margin-top:18px}
+@media(max-width:760px){.stage,.split,.two{grid-template-columns:minmax(0,1fr)}.stage svg{max-height:150px}.stage{gap:0}.paper{position:relative}dl{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}.stat th,.stat td{padding-right:7px}}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+.lk{display:grid;grid-template-columns:230px minmax(0,1fr);gap:8px 24px;padding-block:12px;border-top:1px solid var(--line);align-items:center}.lk:last-child{border-bottom:1px solid var(--line)}.era{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}#like .bar,.era .bar{grid-template-columns:76px minmax(0,1fr) 92px}@media(max-width:960px){.era{grid-template-columns:minmax(0,1fr)}}@media(max-width:760px){.lk{grid-template-columns:minmax(0,1fr)}}
+nav{display:flex;gap:6px}nav a,.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px;font-weight:700;text-decoration:none;color:var(--ink)}nav a[aria-current]{background:var(--ink);color:var(--bg)}.btn{background:var(--or);color:#1d0b00}main[hidden]{display:none}
+.cap{position:relative;display:grid;gap:8px}.cap .bar{grid-template-columns:52px minmax(0,1fr) 72px}.capx{position:relative;height:22px;background:linear-gradient(var(--line),var(--line)) 0/100% 1px no-repeat}.cap .t{position:relative;height:22px;border-radius:3px;background:var(--soft)}.cap .t i{display:block;height:100%;width:auto}.cap .t u,.gauge u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.gauge{position:relative;height:34px;border-radius:6px;background:var(--line);margin-top:26px;display:flex}.gauge i{display:block;height:100%;background:var(--bar,#2080b0)}.gauge i:first-child{border-radius:6px 0 0 6px}.gauge i.add{background:var(--or)}
+select{font:inherit;min-height:44px;width:100%;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:6px;padding:0 10px;margin-top:8px}.ros input{width:84px;min-height:44px;text-align:right;font:inherit;font-weight:700}.ros td:first-child{white-space:normal}#tsum{font-size:clamp(44px,5.4vw,68px);white-space:nowrap}.ros td{padding-block:6px;vertical-align:middle}.ros td:first-child button{min-height:36px;padding:2px 10px;margin-left:6px}
+@media(max-width:560px){header{flex-wrap:wrap;gap:4px 12px}nav{order:3;width:100%}nav a{flex:1;justify-content:center}}
+.sl{display:grid;grid-template-columns:104px minmax(0,1fr) 56px;gap:8px 16px;align-items:center;padding-block:10px;border-top:1px solid var(--line)}.sl button{padding:4px 10px}.sl .bar{grid-template-columns:52px minmax(0,1fr) 72px}.sl>b{text-align:right;white-space:nowrap}#park .bar{grid-template-columns:86px minmax(0,1fr) 76px}section[hidden]{display:none!important}#df{font-weight:700}#tn[max="100000"]{width:164px}@media(max-width:560px){nav a{padding:0 4px;font-size:15px;white-space:nowrap}.sl{grid-template-columns:74px minmax(0,1fr) 54px;gap:6px 8px}.sl button{padding:4px}.sl>b{font-size:14px}.sl .bar{grid-template-columns:46px minmax(0,1fr) 62px;font-size:14px;gap:6px}}
+#winter{padding:14px max(16px,calc((100vw - 1160px)/2));display:grid;gap:10px;background:var(--bg);border-bottom:1px solid var(--line)}#wday{font-size:30px;margin-right:6px}#winter .meter{height:10px}#winter details>*+*{margin-top:10px}.left{display:grid;gap:8px;max-height:300px;overflow-y:auto}.kin{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:14px}.armed{background:var(--ink);color:var(--bg)}@media(max-width:560px){#winter>.row>.seg{width:100%}#winter>.row>.seg button{flex:1;padding-inline:10px}}
+</style></head><body>
+<header><h1>사직 FA 감정소</h1><nav aria-label="페이지"><a href="#salary" id="go-salary">연봉협상</a><a href="#fa" id="go-fa">FA 협상</a><a href="#ext" id="go-ext">비FA 협상</a><a href="#team" id="go-team">내 구단</a></nav><div><span class="big" id="pts">0</span> 포인트</div></header>
+<section id="winter" aria-label="스토브리그 진행"></section>
+<main id="deal-page">
+<section id="game"><p id="lead" style="color:#0c2740;color:light-dark(#0c2740,#eaf4fa);font-weight:700"></p><div class="chips" id="pick" role="group" aria-label="협상할 선수"></div><div class="stage"><svg viewBox="0 0 420 420" role="img" aria-label="주황색 봉지를 머리에 쓴 갈매기가 계약서를 들고 있는 그림">
+<g fill="#fff" opacity=".75"><ellipse cx="80" cy="70" rx="56" ry="15"/><ellipse cx="112" cy="58" rx="34" ry="16"/><ellipse cx="352" cy="112" rx="44" ry="12"/></g>
+<g><path d="M20 300V120h8v180zM396 300V150h8v150z" fill="#50748c"/><path d="M-4 88h58v38H-4zM372 120h56v34h-56z" fill="#0c2740"/><g fill="#fff6c9"><circle cx="8" cy="100" r="6"/><circle cx="25" cy="100" r="6"/><circle cx="42" cy="100" r="6"/><circle cx="8" cy="115" r="6"/><circle cx="25" cy="115" r="6"/><circle cx="42" cy="115" r="6"/><circle cx="385" cy="137" r="6"/><circle cx="402" cy="137" r="6"/></g></g>
+<path d="M-900 300H-10q220-70 440 0h1200v60H-900z" fill="#5b8fa8"/><path d="M-900 322H-10q220-54 440 0h1200v3000H-900z" fill="#3e7189"/>
+<ellipse cx="212" cy="398" rx="120" ry="12" fill="#0c2740" opacity=".25"/>
+<path d="M186 350v42h-22M240 350v42h22" stroke="#e08a1c" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M118 250q0-128 96-128t96 128q0 112-96 112t-96-112z" fill="#fff"/><path d="M262 140q48 34 48 110 0 112-96 112-30 0-52-14 110 6 110-104 0-60-10-104z" fill="#d5e4ec"/>
+<path d="M122 236q-44 34-52 92 44 0 74-44z" fill="#8ea6b5"/><path d="M304 232q36 10 58 46-34 22-66 0z" fill="#8ea6b5"/>
+<path d="M136 140q-8-46 18-66l-16-34 40 18 34-30 26 30 44-14-18 32q30 24 20 66-70 26-148-2z" fill="#f2661f"/><path d="M252 74q34 22 24 68-24 8-50 10 34-30 26-78z" fill="#c94a0c"/><path d="M164 76q40 12 92 0" stroke="#ffd0b0" stroke-width="5" fill="none"/>
+<circle cx="184" cy="180" r="10" fill="#0c2740"/><circle cx="244" cy="180" r="10" fill="#0c2740"/><circle cx="187" cy="177" r="3" fill="#fff"/><circle cx="247" cy="177" r="3" fill="#fff"/>
+<path d="M186 200q28-14 56 0-6 34-28 40-22-6-28-40z" fill="#f5b52e"/><path d="M188 208q26 10 52 0" stroke="#b87a0a" stroke-width="3" fill="none"/>
+<g transform="rotate(8 340 270)"><path d="M308 214h74v96h-74z" fill="#fffdf4"/><path d="M318 230h54M318 244h54M318 258h38" stroke="#7c93a3" stroke-width="4"/><circle cx="362" cy="288" r="12" fill="none" stroke="#d3202f" stroke-width="4"/></g></svg><div class="paper" id="deal"></div></div></section>
+<section><div class="split"><div id="price"></div><div class="panel" id="park"></div></div></section>
+<section data-m="salary"><div><h2>올겨울 연봉 협상 대상</h2><p class="sub">2026년 연봉과 2027년 예상입니다. 이름을 누르면 바로 협상합니다. 다년계약이 남은 선수, 군 복무 선수, 1군 기록을 찾지 못한 선수는 빠졌습니다.</p></div><div id="slist"></div></section>
+<section data-m="fa ext"><div><h2 id="liket"></h2><p class="sub" id="likes"></p></div><div id="like"></div><div class="panel" id="era"></div></section>
+<section data-m="fa ext"><div><h2>샐러리캡은 얼마나 남았나</h2><p class="sub" id="capt"></p></div><div class="cap" id="cap"></div><div class="row"><small>KBO가 2026년 12월 15일 발표한 상위 40명 합계입니다. 외국인과 신인은 빠지고, 계약금 연평균과 실제로 준 옵션은 들어갑니다.</small><a class="btn" href="#team">내 구단 살림 보기</a></div></section>
+<section data-m="fa ext"><div><h2 id="topt"></h2><p class="sub" id="tops"></p></div><div class="seg" id="ptab" role="group" aria-label="포지션"></div><div id="ptop"></div></section>
+<section data-m="fa"><div><h2>사직에 데려올 만한 선수</h2><p class="sub">다른 팀 FA를 사직 적합도와 롯데의 약점 보강 점수로 줄 세웠습니다. 이름을 누르면 바로 협상합니다.</p></div><div class="bars" id="rank"></div></section>
+<section><div class="panel"><h3>봉인한 예측</h3><p class="sub">실제 금액과 10% 안으로 맞으면 60포인트를 받습니다.</p><div id="locks" style="display:grid;gap:10px"></div></div></section>
+<section><div><h2>포인트로 바꾸기</h2><p class="sub">지금은 체험용이라 실제 매장과 구장에서는 쓸 수 없습니다. 포인트는 무료로만 쌓입니다.</p></div><div class="goods" id="goods"></div><div id="mine"></div></section>
+<section><details><summary>계산 방법과 자료</summary><p id="acc"></p>
+<ul class="sub"><li>모델은 나이, 포지션, FA 등급, 직전 4년 성적에 해마다 오른 몸값과 비슷한 선수의 실제 계약을 더해 옵션 포함 최대 총액을 예측합니다. 잘하는 선수일수록 몸값이 더 빨리 오른 흐름도 반영합니다.</li><li>역대 FA와 비FA 다년계약은 위키백과, 나무위키의 역대 FA 표, 삼성 구단 기록, 기사에서 금액이 확인된 것만 넣었습니다. 2007년 이후 FA는 최근 기록을 찾은 선수를 모두 넣었고, 그 전은 큰 계약 몇 건만 있습니다.</li><li>비FA 예상액은 다년계약을 받은 선수 24건에서 배운 값이라 보통 선수에게는 높게 나올 수 있습니다. 류현진(메이저리그 복귀), 2026년 김현수와 양현종은 비교할 최근 기록이 없어 학습에서 뺐습니다.</li><li>연도별 기록은 한국어 위키백과에서 가져왔습니다. 박찬형, 박재엽, 박정민은 나무위키의 선수 경력 문서를 썼습니다. 타율과 안타·타수가 맞지 않는 오타는 타율을 기준으로 고쳤습니다. 2026년은 12월 28일 문서 기준입니다.</li><li>지명타자로 뛰는 선수는 성적과 나이가 같아도 몸값이 낮아 그 차이를 모델이 배웠습니다. 누가 지명타자였는지는 직접 분류했고, 야수 34세(포수 33세)부터 지명타자 비중이 해마다 7분의 1씩 늘어난다는 것은 가정입니다.</li><li>연봉협상 예상은 직전 시즌 성적, 출전량, 지금 연봉으로 인상률을 계산합니다. 협상 결과는 나무위키의 롯데 스토브리그 문서에서 가져왔고, 2025년은 주요 선수만 실려 있습니다. 2027년 최저연봉 3,300만 원을 하한으로 뒀습니다.</li><li>구승민은 2+2년 계약의 남은 조건을 확인하지 못해 연봉협상에서 뺐습니다.</li><li>채팅에서는 Claude가 말뜻을 풀고 대사를 씁니다. 계약 여부는 Claude가 아니라 아래 확률 계산이 정합니다. 기록과 역할을 들어 설득하면 확률이 한 번에 2%p, 최대 8%p까지 오르고 무례하면 그만큼 내려갑니다. 보낸 메시지와 협상 상황은 보는 사람의 Claude 계정으로 처리되고 그 사용량을 씁니다.</li><li>날짜는 12월 29일부터 스프링캠프가 열리는 1월 25일까지 여섯 번, 그 뒤로는 3월 20일 개막까지 한 주씩 넘어갑니다. 넘길 때마다 제안 기회 3번이 새로 생기고 선수 쪽 기준이 캠프 전까지 3%씩 낮아집니다. 캠프가 시작되면 미계약 롯데 선수의 확률이 한 주에 2%p씩 떨어집니다. FA는 한 번에 16%, 방출 선수는 10%의 확률로 다른 구단과 계약하고, 그날 이야기를 나눴다면 절반입니다. 이적 소식과 이 숫자들은 모두 게임을 위해 지어낸 것입니다.</li><li>방출 선수는 2026년 11월 30일 보류선수 명단에서 빠진 국내 선수 가운데 연봉을 확인했고 새 팀 소식을 찾지 못한 6명입니다. 기록은 한국어 위키백과에서 가져왔습니다. 이미 다른 팀과 계약했을 수 있습니다.</li><li>방출하면 연봉이 샐러리캡에서 빠지지만, 계약이 남았거나 이미 연봉 계약을 한 선수는 그대로 나갑니다. 캠프 전까지 계약한 선수 1명당 1포인트, 미계약 없이 끝내면 30포인트, 방출까지 없으면 60포인트를 더 받습니다. 새 겨울을 시작하면 최고 기록을 넘은 만큼만 받습니다.</li><li>같은 롯데 선수의 연봉협상, FA 협상, 비FA 협상은 이어져 있습니다. 2027년에 시작하는 비FA 다년계약을 맺으면 연봉협상이 끝난 것으로 치고, 이미 맺은 1년 연봉 계약은 다년계약으로 바뀝니다. 한 협상에서 이야기하면 그날 만난 것으로 셉니다.</li><li>협상 확률은 모델 시세와 같은 금액을 50%로 놓은 게임용 계산입니다. 실제 선수의 의사가 아닙니다.</li><li>사직 적합도는 성적 유형으로 추정한 값입니다. 담장이 4.8m로 높아 2·3루타와 맞히는 능력을 크게 봤고, 투수는 피홈런 억제를 가장 크게 봤습니다. 이 가중치는 가정입니다.</li><li>두산 최원준 38억, 조수행 16억, 김태훈 20억, 문성현 1.5억은 개별 기사로 확인하지 못했습니다. 롯데와 다음 겨울 FA의 등급, 대부분의 출생연도와 선발·불펜 구분도 기사로 확인한 값이 아닙니다.</li></ul>
+<h3>구단 성향에 반영한 뉴스</h3><p id="nm"></p><ul class="news" id="news"></ul><small>점수는 기사를 읽고 Claude가 매긴 값입니다. 1점이 예측 총액 2%이고 최대 15%까지 반영합니다. 체크를 풀면 빠집니다.</small><div><label for="q">선수·구단 찾기</label><input type="search" id="q" placeholder="예: 롯데"></div><div class="scroll"><table><thead><tr><th>선수</th><th>시즌</th><th>이동</th><th>조건</th><th>연수</th><th class="n">실제</th><th class="n">모델</th></tr></thead><tbody id="tb"></tbody></table></div><p id="src"></p></details><small>팬이 만든 비공식 체험판이며 롯데 자이언츠, KBO와 관련이 없습니다. 협상 대사는 모두 지어낸 것이고 선수 본인이나 대리인의 말이 아닙니다.</small></section>
+</main>
+<main id="team-page" hidden>
+<section><div><h2 id="teamt"></h2><p class="sub">2026년 공식 합계에서 출발해 내가 맺은 계약과 바꾼 연봉을 반영했습니다.</p></div><div class="seg" id="yrs" role="group" aria-label="연도"></div><div class="split"><div><div class="big huge" id="tsum"></div><p id="troom"></p><div class="gauge" id="tg"></div><p class="sub" id="tnote" style="margin-top:14px"></p></div><div class="panel"><div><label for="exs"><b>예외 선수 한 명</b></label><p class="sub">롯데에서 7시즌 이상 등록된 선수 한 명은 연봉의 절반을 샐러리캡에서 뺄 수 있습니다.</p><select id="exs"></select></div><div><h3>내가 맺은 계약</h3><div id="signed" style="display:grid;gap:10px"></div></div></div></div></section>
+<section><div><h2>어디에 돈을 쓰고 있나</h2><p class="sub" id="post"></p></div><div class="bars" id="tpos"></div></section>
+<section><div><h2>선수단 전체</h2><p class="sub">2027년 연봉은 아직 발표 전이라 2026년 금액을 넣어 두었습니다. 직접 바꾸면 위 합계가 바로 바뀝니다. 단위는 억 원입니다.</p></div><div class="seg" id="rtab" role="group" aria-label="포지션"></div><table class="ros"><thead><tr><th>선수</th><th class="n">2026년</th><th class="n">2027년</th></tr></thead><tbody id="rtb"></tbody></table><small>선수단은 나무위키 2026년 12월 26일 문서, 연봉은 위키백과와 나무위키 기준입니다. 계약금은 연봉에 들어 있지 않습니다. 팬이 만든 비공식 체험판입니다.</small></section>
+</main>
+<script src="stats.js"></script><script src="engine.js"></script><script src="lotte.js"></script><script src="roster.js"></script><script src="salary.js"></script><script src="winter.js"></script><script src="talk.js"></script><script src="app.js"></script></body></html>
