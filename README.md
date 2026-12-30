@@ -6,13 +6,27 @@
 
 ## 실행
 
-설치하거나 빌드할 것은 없습니다. Node.js만 있으면 됩니다.
+[Node.js](https://nodejs.org) 22 이상이 필요합니다. 이 폴더에서 터미널을 열고 차례로 실행합니다.
 
-```
-node serve.js
-```
+1. 필요한 패키지를 설치합니다. 처음 한 번만 하면 됩니다.
 
-브라우저에서 http://localhost:5177 을 엽니다. 정적 파일뿐이라 `index.html`을 바로 열거나 GitHub Pages에 올려도 됩니다.
+   ```
+   npm install
+   ```
+
+2. Claude와 대화하려면 로그인하거나 API 키를 넣습니다. 둘 중 하나만 하면 됩니다.
+   - **로그인:** `ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart`
+   - **API 키:** `.env.example`을 `.env`로 복사하고 [Claude Console](https://platform.claude.com/keys/api-keys)에서 만든 키를 `ANTHROPIC_API_KEY=` 뒤에 넣습니다.
+
+3. 서버를 켭니다. 끌 때는 Ctrl+C를 누릅니다.
+
+   ```
+   npm start
+   ```
+
+브라우저에서 <http://localhost:5177> 을 엽니다. 터미널에 "Claude 연결됨"이 나오면 채팅이 Claude와 이어진 것입니다. 2번을 건너뛰어도 게임은 되고, 채팅만 자동 답변으로 나옵니다.
+
+**키는 GitHub에 올리지 마세요.** `.env`는 `.gitignore`에 들어 있어 git으로는 올라가지 않지만, GitHub 웹사이트에 파일을 끌어다 놓으면 올라갑니다. `node_modules` 폴더도 올릴 필요가 없습니다.
 
 ## 할 수 있는 것
 
@@ -28,12 +42,22 @@ node serve.js
 
 ## 채팅과 Claude
 
-claude.ai 아티팩트로 열면 Claude가 가상의 대리인이 되어 답합니다. 로컬이나 GitHub Pages에서는 `talk.js`의 규칙이 만든 짧은 자동 답변이 나옵니다. 어느 쪽이든 계약 여부는 Claude가 아니라 확률 계산이 정합니다.
+| 여는 곳 | 채팅 상대 |
+| --- | --- |
+| `npm start`로 켠 서버 | Claude (로그인이나 키가 있을 때) |
+| claude.ai 아티팩트 | Claude |
+| GitHub Pages, `index.html` 더블클릭 | `talk.js`의 규칙이 만든 자동 답변 |
+
+GitHub Pages는 서버 코드를 돌리지 않아 Claude와 이어지지 않습니다. 어느 쪽이든 계약 여부는 Claude가 아니라 확률 계산이 정합니다.
+
+- **요금:** 메시지를 보낼 때마다 Claude API 요금이 듭니다. 서버는 1분에 20번, 하루 200번까지만 보냅니다. 서버를 다시 켜면 횟수가 초기화됩니다. 하루 한도는 `.env`의 `DAILY_LIMIT`로 바꿉니다.
+- **모델:** Claude Opus 5.6을 씁니다. `.env`의 `CLAUDE_MODEL`로 바꿀 수 있습니다.
+- **공개 범위:** 서버는 내 컴퓨터에서만 열립니다. 인터넷에 공개하면 방문자가 쓰는 요금도 키 주인이 냅니다.
 
 ## 예측 방법
 
 | 모델 | 학습 자료 | 확인한 정확도 |
-|---|---|---|
+| --- | --- | --- |
 | FA, 비FA 총액 (가우시안 프로세스) | 계약 317건 | 78%가 실제 금액의 2배 안. 2023년 이후 FA만 보면 72% |
 | 1년 연봉 (릿지 회귀) | 롯데의 2024~2026년 협상 67건 | 60%가 실제 연봉의 20% 안. 최근 2년 주요 선수는 50% |
 
@@ -44,7 +68,7 @@ claude.ai 아티팩트로 열면 Claude가 가상의 대리인이 되어 답합�
 ## 파일
 
 | 파일 | 내용 |
-|---|---|
+| --- | --- |
 | `index.html` | 화면 구조와 스타일 |
 | `app.js` | 화면 동작, 협상, 샐러리캡 계산, 날짜 진행 |
 | `engine.js` | 역대 계약 자료, 몸값 예측 모델, 사직구장 적합도 |
@@ -55,7 +79,9 @@ claude.ai 아티팩트로 열면 Claude가 가상의 대리인이 되어 답합�
 | `winter.js` | 스토브리그 달력, 방출 선수 |
 | `talk.js` | 채팅에서 금액 읽기, 자동 답변, Claude에게 보내는 지시문 |
 | `test.js` | 모델 정확도와 예측값 출력 |
-| `serve.js` | 로컬 서버 |
+| `serve.js` | 게임 서버. 채팅을 Claude에 이어 주고 키를 보관 |
+| `package.json`, `package-lock.json` | 필요한 패키지 목록 |
+| `.env.example` | 키와 설정을 적는 파일의 견본 |
 
 ## 자료 고치기
 
